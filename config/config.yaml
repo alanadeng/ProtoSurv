@@ -1,0 +1,74 @@
+paths:
+  data_csv: "data/synthetic_dm2_final.csv"
+  data_dictionary_xlsx: "data/data_dictionary.xlsx"
+  output_dir: "outputs"
+
+columns:
+  id_col: "ID"
+  event_col: "comp_outcome"
+  followup_col: "follow_up_days"
+  time_to_event_col: "time_to_comp_outcome"
+
+data:
+  horizons_days: [365, 1095, 1825]
+  test_size: 0.20
+  val_size: 0.10
+  random_state: 1
+  min_feature_nonmissing_rate: 0.05
+
+model:
+  latent_dim: 32
+  hidden_dim: 64
+  group_hidden_dim: 32
+  dropout: 0.1
+  n_prototypes: 4
+  temperature: 0.6
+  n_attention_heads: 4
+  n_attention_layers: 2
+
+training:
+  batch_size: 4096
+  epochs: 300
+  lr: 0.005
+  weight_decay: 0.0001
+  early_stopping_patience: 10
+
+  survival_loss_weight: 1.0
+  reconstruction_loss_weight: 0.3
+
+  prototype_separation_weight: 0.05
+  entropy_weight: 0.01
+  prototype_compactness_weight: 0.05
+
+  grad_clip_norm: 5.0
+
+baselines:
+  cox_max_features: 50
+  cox_penalizer: 0.1
+
+  aft_max_features: 50
+  aft_penalizer: 0.1
+
+  rsf_n_estimators: 50
+  rsf_min_samples_split: 100
+  rsf_min_samples_leaf: 100
+  rsf_max_features: "sqrt"
+  rsf_n_jobs: -1
+  rsf_verbose: 1
+
+  pycox_num_durations: 20
+  pycox_hidden_layers: [128, 256]
+  pycox_dropout: 0.2
+
+  deephit_alpha: 0.2
+  deephit_sigma: 0.1
+
+ablation:
+  epochs: 10
+  lr: 0.01
+  batch_size: 4096
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+
+multiseed:
+  seeds: [31,32,33,34,35,36,37,38,39,40]
